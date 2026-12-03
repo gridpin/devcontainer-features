@@ -1,0 +1,22 @@
+{
+  "id": "gridpin",
+  "version": "1.0.0",
+  "name": "GridPin geocoder (no API key)",
+  "description": "Installs gridpin, a free, open-source geocoder you run yourself: an alternative to a geocoding API, with no key and no per-request fees. Forward, reverse and batch geocoding (addresses to coordinates) from one local file per country. Country files are not downloaded unless you ask for them.",
+  "documentationURL": "https://github.com/gridpin/devcontainer-features/tree/main/src/gridpin",
+  "licenseURL": "https://github.com/gridpin/devcontainer-features/blob/main/LICENSE",
+  "options": {
+    "version": {
+      "type": "string",
+      "proposals": ["latest", "0.11.0"],
+      "default": "latest",
+      "description": "Release of gridpin to install: latest, or a number such as 0.11.0."
+    },
+    "countries": {
+      "type": "string",
+      "default": "",
+      "description": "Country files to download while the container is built, comma separated (for example rs,mc). Empty: download none. Some files are over a gigabyte."
+    }
+  },
+  "installsAfter": ["ghcr.io/devcontainers/features/common-utils"]
+}

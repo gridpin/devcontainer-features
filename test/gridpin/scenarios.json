@@ -1,0 +1,6 @@
+{
+  "pinned": {
+    "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+    "features": { "gridpin": { "version": "0.11.0" } }
+  }
+}

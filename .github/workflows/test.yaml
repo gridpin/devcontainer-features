@@ -1,0 +1,16 @@
+name: Test Features
+on:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        baseImage: ["debian:latest", "ubuntu:latest", "mcr.microsoft.com/devcontainers/base:ubuntu", "alpine:latest"]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install the Dev Container CLI
+        run: npm install -g @devcontainers/cli
+      - name: Test the Feature on ${{ matrix.baseImage }}
+        run: devcontainer features test -f gridpin -i ${{ matrix.baseImage }} .
